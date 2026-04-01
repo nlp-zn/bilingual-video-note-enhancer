@@ -1,0 +1,67 @@
+{
+  "skill_name": "bilingual-video-note-enhancer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Enhance the existing transcript note at `evals/files/transcript-note.md` into a bilingual Obsidian study note. Keep the English source intact, add a concise Chinese TL;DR immediately under the title, insert Chinese directly below each timestamped English block, keep the existing heading structure, and do not add extra summary callouts.",
+      "expected_output": "The transcript note is updated in place as a compact bilingual note with a Chinese TL;DR near the top and Chinese translations directly under each English source block.",
+      "files": [
+        "evals/files/transcript-note.md"
+      ],
+      "expectations": [
+        "The original title and heading structure are preserved.",
+        "A Chinese TL;DR appears immediately below the title.",
+        "Each timestamped English paragraph is followed by a Chinese translation block.",
+        "No Chinese translation block starts with `译文：`.",
+        "No extra abstract, info, note, or Key Takeaways callout block is added."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Enhance the existing video note at `evals/files/video-note-blurry-screens.md` into a bilingual Obsidian study note. Keep the English transcript, add a Chinese TL;DR near the top, preserve the current embed structure as much as possible, and replace weak screenshots with clearer content-frame selections if local clip extraction is available. If screenshot tooling or source clips are unavailable, do not fake replacements; preserve the note structure and clearly leave the existing embeds intact.",
+      "expected_output": "The video note becomes bilingual, keeps its structure stable, and either preserves or upgrades screenshots without breaking embeds. The note should still be valid Obsidian markdown after the enhancement.",
+      "files": [
+        "evals/files/video-note-blurry-screens.md"
+      ],
+      "expectations": [
+        "A Chinese TL;DR is inserted near the top of the note.",
+        "Chinese translations are inserted directly below the English source blocks.",
+        "Existing image embeds still resolve syntactically as Obsidian embeds.",
+        "The note is not rewritten from scratch into a different format.",
+        "If screenshots are changed, the skill records or updates a frame map rather than silently replacing images with no bookkeeping."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Enhance the existing fast-switching video note at `evals/files/fast-switching-video-note.md`. This note has one long transcript section that likely maps to several distinct visuals, and the current placeholder image is mostly a speaker shot even though the nearby window contains useful slides. Keep the English source, add a short Chinese TL;DR, insert Chinese below the English blocks, avoid forcing the whole section into one screenshot if multiple informative visuals are needed, and prefer PPT or handout content frames over speaker-only frames whenever the nearby window contains legible slides.",
+      "expected_output": "The note is upgraded into a bilingual note and the long visual section is treated as a multi-screenshot candidate rather than being collapsed to a single semantically overloaded image. The upgraded note should prefer content slides over a speaker-only frame when the section is really about the slides.",
+      "files": [
+        "evals/files/fast-switching-video-note.md"
+      ],
+      "expectations": [
+        "The note includes a Chinese TL;DR near the top.",
+        "Chinese translations appear directly below the relevant English blocks.",
+        "The long dense section is not described as requiring exactly one screenshot.",
+        "The note structure allows multiple embeds in the same section when one image would be insufficient.",
+        "When nearby slides or handout pages exist, the section does not keep a speaker-only frame as the primary visual representation.",
+        "Inserted screenshots are placed next to the timestamp block or subtopic they support, not dumped at the top of the section.",
+        "The note remains readable and compact rather than being reformatted into a transcript dump."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Enhance the existing article-style study note at `evals/files/article-like-note.md` into a bilingual Obsidian note. Add a concise Chinese TL;DR after the title, insert Chinese translations directly below the English paragraphs, preserve headings and links, and do not force any video-specific screenshot workflow when the source note is article-like rather than a timestamped video note.",
+      "expected_output": "The article-like note becomes a clean bilingual study note with a Chinese TL;DR and paragraph-level translation, while preserving the existing article structure and without inventing screenshot work.",
+      "files": [
+        "evals/files/article-like-note.md"
+      ],
+      "expectations": [
+        "The title and existing headings are preserved.",
+        "A Chinese TL;DR appears directly below the title.",
+        "Chinese translations appear directly below the English paragraphs.",
+        "Existing markdown links are preserved.",
+        "No unnecessary screenshot or timestamp-specific workflow is introduced."
+      ]
+    }
+  ]
+}
