@@ -11,6 +11,8 @@ Choose the most informative frame in this order:
 5. Speaker plus clearly legible projected content
 6. Speaker-only frame
 
+For talk videos, lectures, webinars, and conference recordings, assume the slide deck, worksheet, code demo, or whiteboard is the information-bearing target unless the note is explicitly about the speaker's delivery, body language, or physical demonstration.
+
 ## Capture Strategy
 
 - Default to `yt-dlp + local clip + local frame selection`.
@@ -23,6 +25,7 @@ Choose the most informative frame in this order:
 - Start with an 8-second window around the target timestamp.
 - If that window contains only speaker shots, widen to 20-30 seconds.
 - Prefer the nearest content page that matches the section topic over an exact but low-information shot.
+- If the default timestamp lands on a talking-head shot but the nearby window contains a legible PPT, handout, benchmark table, or diagram, choose the content frame instead of preserving the speaker shot.
 
 ## Fast-Switching Sections
 
@@ -30,6 +33,8 @@ Choose the most informative frame in this order:
 - Insert multiple screenshots when the visuals carry distinct meaning.
 - Use additional screenshots for page turns that introduce a new chart, pipeline, demo state, or conclusion.
 - Keep each screenshot near the sentence it best supports.
+- In the final note, anchor each screenshot to the nearest timestamp block or subtopic it explains. Avoid putting all screenshots at the top of the section before the reader reaches the relevant text.
+- Do not let a speaker-only frame become the primary image for a section when the section is really about the changing slides.
 
 ## Review Process
 
